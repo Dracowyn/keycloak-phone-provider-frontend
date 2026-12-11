@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import { createKcPageStory } from "../KcPageStory";
 
 const { KcPageStory } = createKcPageStory({ pageId: "login-reset-password-with-phone.ftl" });
@@ -16,43 +16,17 @@ export const Default: Story = {
     render: () => <KcPageStory />
 };
 
-export const WithEmailAsUsername: Story = {
-    render: () => (
-        <KcPageStory
-            kcContext={{
-                realm: {
-                    loginWithEmailAllowed: true,
-                    registrationEmailAsUsername: true
-                }
-            }}
-        />
-    )
-};
 /**
- * WithUsernameError:
- * - Purpose: Tests behavior when an error occurs with the username input (e.g., invalid username).
- * - Scenario: The component displays an error message next to the username input field.
- * - Key Aspect: Ensures the username input shows error messages when validation fails.
+ * WithInvalidUser:
+ * - 手机号未找到用户或 RESET 验证码不通过时，后端以页面级消息 invalidUserMessage 返回。
  */
-export const WithUsernameError: Story = {
+export const WithInvalidUser: Story = {
     render: () => (
         <KcPageStory
             kcContext={{
-                realm: {
-                    loginWithEmailAllowed: false,
-                    registrationEmailAsUsername: false,
-                    duplicateEmailsAllowed: false
-                },
-                url: {
-                    loginAction: "/mock-login-action",
-                    loginUrl: "/mock-login-url"
-                },
-                messagesPerField: {
-                    existsError: (field: string) => field === "username",
-                    get: () => "Invalid username"
-                },
-                auth: {
-                    attemptedUsername: "invalid_user"
+                message: {
+                    type: "error",
+                    summary: "Invalid username or password."
                 }
             }}
         />

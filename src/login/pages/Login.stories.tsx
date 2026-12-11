@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import { createKcPageStory } from "../KcPageStory";
 
 const { KcPageStory } = createKcPageStory({ pageId: "login.ftl" });
@@ -354,6 +354,23 @@ export const WithSocialProvidersAndWithoutRememberMe: Story = {
                     ]
                 },
                 realm: { rememberMe: false }
+            }}
+        />
+    )
+};
+
+/**
+ * WithPhoneLoginError:
+ * - PhoneOrPasswordLoginForm 手机号分支失败后的页面级错误（smsCodeMismatch）。切到「短信验证码登录」查看手机号表单。
+ */
+export const WithPhoneLoginError: Story = {
+    render: () => (
+        <KcPageStory
+            kcContext={{
+                message: {
+                    type: "error",
+                    summary: "短信验证码错误或已失效。"
+                }
             }}
         />
     )

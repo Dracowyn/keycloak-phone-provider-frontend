@@ -15,7 +15,7 @@ export default typescriptEslint.config(
   eslintConfigPrettier,
   ...storybook.configs["flat/recommended"],
   {
-    ignores: ["dist/**", "public/**"],
+    ignores: ["dist/**", "dist_keycloak/**", "storybook-static/**", "public/**"],
   },
   {
     plugins: {
@@ -37,6 +37,13 @@ export default typescriptEslint.config(
       "react-hooks/exhaustive-deps": "off",
       "@typescript-eslint/no-redeclare": "off",
       "no-labels": "off",
+    },
+  },
+  {
+    // keycloakify sync-extensions 从 @keycloakify/keycloak-account-ui 同步的文件，不手改
+    files: ["src/account/**", "src/shared/**"],
+    linterOptions: {
+      reportUnusedDisableDirectives: "off",
     },
   },
   {

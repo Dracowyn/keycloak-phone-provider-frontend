@@ -11,15 +11,38 @@ const kcContextExtension: KcContextExtension = {
         ...kcEnvDefaults
     }
 };
+
 const kcContextExtensionPerPage: KcContextExtensionPerPage = {
+    "login-with-phone.ftl": {
+        realm: {
+            password: true,
+            rememberMe: true,
+            registrationAllowed: true,
+            resetPasswordAllowed: true
+        },
+        url: {
+            registrationUrl: "#",
+            loginResetCredentialsUrl: "#"
+        },
+        login: {},
+        registrationDisabled: false
+    },
+    "login-sms-otp.ftl": {},
+    "login-sms-otp-config.ftl": {},
     "login-reset-password-with-phone.ftl": {
         realm: {
-            duplicateEmailsAllowed: true,
+            duplicateEmailsAllowed: false,
             loginWithEmailAllowed: true
         },
         auth: {
-            attemptedUsername: ""
-        }
+            attemptedUsername: undefined
+        },
+        verificationCodeKind: "reset-credential"
+    },
+    "register.ftl": {
+        phoneNumberRequired: true,
+        registrationPhoneAsUsername: false,
+        registrationLeast: false
     }
 };
 
